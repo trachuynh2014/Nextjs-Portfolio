@@ -8,6 +8,7 @@ import { beats, Beat } from "./scenes";
 import { useEnhancement } from "./useEnhancement";
 import DigitalBrainstorm from "./DigitalBrainstorm";
 import BrandText from "../BrandText";
+import CinematicErrorBoundary from "./CinematicErrorBoundary";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -219,5 +220,12 @@ function CinematicScroll() {
 
 export default function CinematicHero() {
   const enhanced = useEnhancement();
-  return enhanced ? <CinematicScroll /> : <StaticHero />;
+  if (!enhanced) return <StaticHero />;
+  // if the WebGL cinematic throws while rendering, fall back to the static
+  // hero instead of crashing the whole page (root error.tsx)
+  return (
+    <CinematicErrorBoundary fallback={<StaticHero />}>
+      <CinematicScroll />
+    </CinematicErrorBoundary>
+  );
 }

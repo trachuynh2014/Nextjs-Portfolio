@@ -339,6 +339,7 @@ export default function DigitalBrainstorm({
     let cleanupFn: () => void = () => {};
 
     (async () => {
+      try {
       const THREE = await import("three");
       if (disposed || !mountRef.current) return;
 
@@ -572,6 +573,11 @@ export default function DigitalBrainstorm({
           mount.removeChild(renderer.domElement);
         }
       };
+      } catch (e) {
+        // WebGL/three failure — leave the canvas empty; the DOM beats still
+        // render over the dark stage. Never let this crash the page.
+        console.error("DigitalBrainstorm init failed:", e);
+      }
     })();
 
     return () => {
