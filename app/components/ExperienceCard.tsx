@@ -1,60 +1,70 @@
-"use client";
-
-import Image, { StaticImageData } from "next/image";
-import React from "react";
-
-import { VerticalTimelineElement } from "react-vertical-timeline-component";
-import "react-vertical-timeline-component/style.min.css";
+import { motion } from "framer-motion";
+import { fadeIn } from "@/utils/motion";
+import BrandText from "./BrandText";
 
 interface ExperienceCardProps {
   experience: {
     title: string;
     company_name: string;
-    icon: StaticImageData;
-    iconBg: string;
     date: string;
-    url: string;
+    url?: string;
     points: string[];
+    lead?: boolean;
   };
+  index: number;
 }
 
-const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience }) => {
+const ExperienceCard: React.FC<ExperienceCardProps> = ({
+  experience,
+  index,
+}) => {
   return (
-    <VerticalTimelineElement
-      contentStyle={{ background: "#1d1836", color: "#fff" }}
-      contentArrowStyle={{ borderRight: "7px solid #232631" }}
-      date={experience.date}
-      iconStyle={{ background: experience.iconBg }}
-      icon={
-        <div className="flex justify-center items-center w-full h-full cursor-pointer">
-          <Image
-            src={experience.icon}
-            alt={experience.company_name}
-            className="object-contain"
-            width={50}
-            height={50}
-            onClick={() => window.open(experience.url, "_blank")}
-          />
-        </div>
-      }
+    <motion.div
+      variants={fadeIn("up", "tween", index * 0.1, 0.6)}
+      className="relative pl-8"
     >
-      <div>
-        <h3 className="text-white text-[24px]">{experience.title}</h3>
-        <p className="text-secondary text-[16px] font-semibold m-0">
-          {experience.company_name}
-        </p>
-      </div>
-      <ul className="mt-5 list-disc ml-5 space-y-2">
-        {experience.points.map((point, index) => (
-          <li
-            key={`experience-point-${index}`}
-            className="text-white-100 text-[14px] pl-1 tracking-wider"
+      <span className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-gold" />
+      {experience.lead && (
+        <span className="eyebrow block mb-1">current</span>
+      )}
+      <div className="flex flex-wrap items-baseline gap-x-3">
+        <h3
+          className={`font-display ${
+            experience.lead ? "text-[22px]" : "text-[19px]"
+          }`}
+        >
+          {experience.title}
+        </h3>
+        {experience.url ? (
+          <a
+            href={experience.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gold hover:underline text-[15px]"
           >
-            {point}
+            <BrandText>{experience.company_name}</BrandText>
+          </a>
+        ) : (
+          <span className="text-gold text-[15px]">
+            <BrandText>{experience.company_name}</BrandText>
+          </span>
+        )}
+        <span className="font-mono text-[12px] text-muted">
+          {experience.date}
+        </span>
+      </div>
+      <ul
+        className={`mt-3 space-y-1.5 text-muted leading-[1.6] ${
+          experience.lead ? "text-[15px]" : "text-[14px]"
+        }`}
+      >
+        {experience.points.map((point, i) => (
+          <li key={i}>
+            <BrandText>{point}</BrandText>
           </li>
         ))}
       </ul>
-    </VerticalTimelineElement>
+    </motion.div>
   );
 };
 

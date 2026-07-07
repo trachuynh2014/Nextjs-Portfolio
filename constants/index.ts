@@ -1,230 +1,161 @@
-import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
-  figma,
-  docker,
-  spotify,
-  getquorum,
-  socast,
-  vue,
-  postgresql,
-  redis,
-  jwt,
-  circleci,
-  airbnb,
-  moviecrunchers,
-  colorify,
-} from "../public/assets";
-
 export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "work",
-    title: "Work",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+  { id: "about", title: "About" },
+  { id: "experience", title: "Experience" },
+  { id: "work", title: "Work" },
+  { id: "contact", title: "Contact" },
 ];
 
-const services = [
-  {
-    title: "Web Developer",
-    icon: web,
-  },
-  {
-    title: "Frontend Developer",
-    icon: mobile,
-  },
-  {
-    title: "Backend Developer",
-    icon: backend,
-  },
-  {
-    title: "Content Creator",
-    icon: creator,
-  },
+const technologies: { name: string; slug?: string }[] = [
+  { name: "Python", slug: "python" },
+  { name: "TypeScript", slug: "typescript" },
+  { name: "JavaScript", slug: "javascript" },
+  { name: "React", slug: "react" },
+  { name: "Redux Toolkit", slug: "redux" },
+  { name: "Vue", slug: "vuedotjs" },
+  { name: "Node.js", slug: "nodedotjs" },
+  { name: "PostgreSQL", slug: "postgresql" },
+  { name: "MongoDB", slug: "mongodb" },
+  { name: "Redis", slug: "redis" },
+  { name: "Docker", slug: "docker" },
+  { name: "Figma", slug: "figma" },
+  { name: "Git", slug: "git" },
+  { name: "GitHub", slug: "github" },
+  { name: "Linux", slug: "linux" },
+  { name: "REST APIs" },
+  { name: "SSH" },
+  { name: "SQL" },
 ];
 
-const technologies = [
-  {
-    name: "JavaScript",
-    icon: javascript,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "figma",
-    icon: figma,
-  },
-  {
-    name: "docker",
-    icon: docker,
-  },
-  {
-    name: "Vue JS",
-    icon: vue,
-  },
-  {
-    name: "PostgreSQL",
-    icon: postgresql,
-  },
-  {
-    name: "Redis",
-    icon: redis,
-  },
+const softSkills = [
+  "Stakeholder communication",
+  "De-escalating technical incidents",
+  "Translating technical issues for non-technical audiences",
+  "Cross-functional collaboration",
+  "Customer relationship management",
+  "Requirements gathering",
+];
+
+const integrationPlatforms = [
+  "ServiceNow",
+  "Halo ITSM",
+  "Freshservice",
+  "CrowdStrike",
+  "Infoblox",
+  "Jira Assets",
+  "Splunk",
+];
+
+const enterpriseBrands = [
+  "Red Bull",
+  "FedEx",
+  "Ingersoll Rand",
+  "ASFINAG",
+  "BMW",
+  "Caesars Entertainment",
+  "Intel",
+  "NVDIA",
+  "AT&T",
+  "Allegro",
 ];
 
 const experiences = [
   {
-    title: "Junior Web Developer",
-    company_name: "Socast",
-    icon: socast,
-    iconBg: "#E6DEDD",
-    date: "June 2021 – Aug 2021",
-    url: "https://www.socastdigital.com",
+    title: "Software Engineer, Integrations",
+    company_name: "Armis → ServiceNow",
+    date: "Nov 2024 — Present",
+    url: "https://www.armis.com",
+    lead: true,
     points: [
-      "Spearheaded the development of new platform features, contributing to design and architectural decisions that resulted in a 35% increase in user engagement.",
-      "Developed custom WordPress themes, widgets, and shortcodes that reduced page load times by 20% and improved SEO.",
-      "Utilized Jira, Bitbucket, Confluence, and New Relic to manage project workflows and resolve errors, resulting in a 15% increase in productivity and a 10% decrease in bug rates.",
+      "Design and build the Python integrations connecting Armis to enterprise ITSM and security platforms — ServiceNow, Halo ITSM, Freshservice, CrowdStrike, Infoblox, and more — engineering the bidirectional pipelines that sync assets, alerts, and records between systems in production.",
+      "Own integrations end to end: reverse-engineering third-party REST APIs, modeling the data mappings and transforms between systems, and building resilient push/pull sync logic — pagination, rate-limit handling, retries, idempotent writes — that holds up at enterprise data volumes.",
+      "Translate customer requirements into bespoke integration logic — custom field mappings, filtering, and workflow rules — partnering directly with enterprise security and IT-operations teams to deploy and support their environments.",
+      "Built a template-driven code-generation system on Claude Code (CLAUDE.md configuration + custom slash commands) that scaffolds new adapters, standardizing patterns and eliminating boilerplate across the integration catalog.",
+    ],
+  },
+  {
+    title: "Full Stack Engineer",
+    company_name: "PLAN0 AI",
+    date: "Oct 2023 — Oct 2024",
+    points: [
+      "Owned design and delivery of the company's cloud platform end to end — client-facing products, backend services, and the AWS infrastructure beneath them — modernizing legacy digital experiences to move the business forward.",
+      "Engineered event-driven data-processing pipelines on AWS, orchestrating Lambda functions, ONNX inference models, and SQS queues into a resilient workflow that streamlined data throughput and improved system performance and reliability.",
+      "Built and integrated the platform's service APIs, composing multiple AWS services and ML models into cohesive, secure end-to-end data flows.",
+      "Established CI/CD pipelines and deployment automation across frontend and backend, lifting deployment efficiency ~30% and materially cutting operational cost.",
     ],
   },
   {
     title: "Full Stack Web Developer",
     company_name: "GetQuorum",
-    icon: getquorum,
-    iconBg: "#383E56",
     date: "Sep 2021 – Aug 2022",
     url: "https://www.getquorum.com",
     points: [
-      "Implemented a new approach for testing the platform's frontend using Cypress, resulting in improved testing efficiency and higher quality code.",
-      "Collaborated with a team of 10+ developers to successfully deliver complex projects, resulting in an increase in team productivity by 25% and positive feedback from project stakeholders.",
-      "Designed and developed new API endpoints for internal RESTful APIs, resulting in a 30% reduction in data processing time and improved system performance.",
-      "Developed a user-friendly and responsive frontend interface for a new industry-changing virtual meeting platform, which improved user engagement by 40% and reduced page load times by 32%.",
+      "Designed and built new internal REST API endpoints, cutting data processing time by 30%.",
+      "Built a responsive frontend for a new virtual-meeting platform, improving user engagement by 40% and cutting load times by 32%.",
+    ],
+  },
+  {
+    title: "Junior Web Developer",
+    company_name: "Socast",
+    date: "June 2021 – Aug 2021",
+    url: "https://www.socastdigital.com",
+    points: [
+      "Spearheaded new platform features, contributing to design and architectural decisions that increased user engagement by 35%.",
+      "Developed custom WordPress themes, widgets, and shortcodes, reducing page load times by 20% and improving SEO.",
     ],
   },
 ];
 
 const projects = [
   {
-    name: "Finn's stays",
-    description:
-      "Web-based platform that allows users to search, book, and manage property rentals from various providers, providing a convenient and efficient solution for accommodation needs.",
-    tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "mongodb",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: airbnb,
+    name: "Finn's Stays",
+    problem:
+      "Travelers needed a single place to search, book, and manage property rentals across providers without juggling multiple sites.",
+    architecture:
+      "Next.js frontend with a MongoDB-backed booking system and a Tailwind CSS UI, deployed on Vercel.",
+    outcome:
+      "A working end-to-end booking flow — search, reservation, and management.",
+    tags: [{ name: "nextjs" }, { name: "mongodb" }, { name: "tailwind" }],
     source_code_link: "https://finn-stay.vercel.app/",
   },
   {
-    name: "Finn's music",
-    description:
-      "An extensive audio streaming service that allows users to access a vast library of music, podcasts, and other audio content, while providing personalized recommendations based on their preferences and listening history.",
-    tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "PostgreSQL",
-        color: "green-text-gradient",
-      },
-      {
-        name: "tailwind",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: spotify,
+    name: "Finn's Music",
+    problem:
+      "Wanted to explore building a full audio-streaming experience — library browsing, playback, and personalized recommendations — from scratch.",
+    architecture:
+      "Next.js app backed by PostgreSQL, with a recommendation layer driven by listening history.",
+    outcome:
+      "A functional streaming interface covering playback, library management, and recommendations.",
+    tags: [{ name: "nextjs" }, { name: "postgresql" }, { name: "tailwind" }],
     source_code_link: "https://finn-spotify.vercel.app",
   },
   {
     name: "Colorify",
-    description:
-      "A web application that allows users to discover the color palette of a company's logo by entering the company's name. It provides a simple and intuitive interface where users can view and copy the hexadecimal color codes of the company's logo colors.",
-    tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "OpenAI",
-        color: "green-text-gradient",
-      },
-      {
-        name: "axios",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: colorify,
+    problem:
+      "Designers needed a fast way to pull a usable color palette from a company's brand without manually sampling a logo.",
+    architecture:
+      "Next.js frontend calling the OpenAI API to infer brand colors from a company name, with axios handling requests.",
+    outcome:
+      "A simple tool that returns copyable hex codes for a brand's palette in one request.",
+    tags: [{ name: "nextjs" }, { name: "openai" }, { name: "axios" }],
     source_code_link: "https://finn-colorify.vercel.app/",
   },
   {
-    name: "Finn's movies",
-    description:
-      "The ultimate hub for movie analysis, commentary, and community engagement. With the increasing popularity of streaming services, we recognized the demand for a space where users can review the latest movies they've watched. If you've ever desired to express your thoughts on movies and TV series, look no further.",
-    tags: [
-      {
-        name: "PHP",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "CSS",
-        color: "green-text-gradient",
-      },
-      {
-        name: "HTML",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: moviecrunchers,
+    name: "Finn's Movies",
+    problem:
+      "Streaming's growth left a gap for a focused space to review and discuss recently watched movies and shows.",
+    architecture:
+      "PHP-based hub for reviews and commentary, styled with vanilla CSS/HTML for a lightweight, fast-loading community site.",
+    outcome: "A working community review hub for movie and TV discussion.",
+    tags: [{ name: "php" }, { name: "css" }, { name: "html" }],
     source_code_link: "https://raynorelgie.com/MovieCrunchers/",
   },
 ];
 
-export { services, technologies, experiences, projects };
+export {
+  technologies,
+  softSkills,
+  experiences,
+  projects,
+  integrationPlatforms,
+  enterpriseBrands,
+};

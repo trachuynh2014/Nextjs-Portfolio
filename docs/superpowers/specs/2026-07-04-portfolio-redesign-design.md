@@ -17,19 +17,19 @@ Finn currently works as an adapter/integration developer at Armis (a ServiceNow 
 
 ### Color tokens
 
-| Token | Dark | Light |
-|---|---|---|
-| `--bg` | `#0c0c0d` | `#ffffff` |
-| `--surface` | `#17171a` | `#f7f5f0` |
-| `--line` | `#262626` | `#e5e2da` |
-| `--text` | `#f2efe7` (warm ivory) | `#14130f` (near-black ink) |
-| `--muted` | `#8a877d` | `#6b6860` |
-| `--gold` (accent) | `#c9a04e` | `#8a6a1e` (deepened for AA text contrast on white) |
-| `--gold-dim` (subtle borders) | `#6b5626` | `#d9c48c` |
+| Token                         | Dark                   | Light                                              |
+| ----------------------------- | ---------------------- | -------------------------------------------------- |
+| `--bg`                        | `#0c0c0d`              | `#ffffff`                                          |
+| `--surface`                   | `#17171a`              | `#f7f5f0`                                          |
+| `--line`                      | `#262626`              | `#e5e2da`                                          |
+| `--text`                      | `#f2efe7` (warm ivory) | `#14130f` (near-black ink)                         |
+| `--muted`                     | `#8a877d`              | `#6b6860`                                          |
+| `--gold` (accent)             | `#c9a04e`              | `#8a6a1e` (deepened for AA text contrast on white) |
+| `--gold-dim` (subtle borders) | `#6b5626`              | `#d9c48c`                                          |
 
 Single accent color (gold), used consistently across both themes. No secondary accent colors.
 
-**Contrast note:** `--gold` passes AA for normal text in light mode (5.05:1 on `--bg`, 4.63:1 on `--surface`). `--gold-dim` is **decorative only** — on light mode it's 1.72:1 against white, well under the 3:1 minimum for UI-component boundaries. It may be used for divider lines, faint motif strokes, and card hover borders that already have a redundant cue (e.g. accompanying text/icon change) — it must never be the *sole* indicator of an interactive boundary. Functional boundaries (form input underlines, the theme-toggle outline) use `--gold` or `--text`/`--muted`, not `--gold-dim`.
+**Contrast note:** `--gold` passes AA for normal text in light mode (5.05:1 on `--bg`, 4.63:1 on `--surface`). `--gold-dim` is **decorative only** — on light mode it's 1.72:1 against white, well under the 3:1 minimum for UI-component boundaries. It may be used for divider lines, faint motif strokes, and card hover borders that already have a redundant cue (e.g. accompanying text/icon change) — it must never be the _sole_ indicator of an interactive boundary. Functional boundaries (form input underlines, the theme-toggle outline) use `--gold` or `--text`/`--muted`, not `--gold-dim`.
 
 ### Typography
 
@@ -45,6 +45,7 @@ One thin-line, single-continuous-stroke serpent/dragon mark, refined from the sk
 ### Metatron's Cube motif
 
 `a.html`'s hero graphic is actually a wireframe cube/hypercube net (vertices of a cube), not true Metatron's Cube. This redesign builds the real (simplified) geometry — center point + inner hexagon + outer hexagon, thin gold connecting lines — since the brief specifically asked for Metatron's Cube. Used in exactly the three placements the original brief asked for (background texture, loading states, connector lines) — no more:
+
 - Faint animated background in the hero.
 - The loading-state animation, **if a loading state ends up being needed at all** — see Risks below.
 - A bare hairline connective line between Work case-study cards — a single thin stroke with small corner node dots, not a dense node web.
@@ -55,16 +56,18 @@ No separate section-divider usage: an earlier draft of this spec added a fourth 
 
 **Nav** — dragon-mark icon + name, links (About / Experience / Work / Contact), a resume/CV link (most recruiter traffic wants this within one click — missing from the current site and from earlier drafts of this spec), theme toggle.
 
-**Hero** — eyebrow (`adapter developer · Armis, a ServiceNow company`), headline in the "quiet infrastructure that lets enterprise systems talk to each other" register (now literally accurate, not aspirational), subtext, faint animated Metatron's Cube background, scroll cue.
+**Hero** — eyebrow (`Software Developer · Armis, a ServiceNow company`), headline in the "quiet infrastructure that lets enterprise systems talk to each other" register (now literally accurate, not aspirational), subtext, faint animated Metatron's Cube background, scroll cue.
 
 **About** — Claude Code CLI terminal mock (chosen over an IDE-file-view alternative): a black terminal pane with macOS traffic-light dots, titled `claude — about.finn`, gold `>` prompt. Animates in as a typewriter sequence, e.g. a `whoami`-style command whose output narrates Finn's identity and background, plus a second command revealing focus-area tags (e.g. `ls ./stack` style output listing Python / System Integrations / ITSM & Security Platforms / Full-Stack Web / Claude Code). This is the section's entire content — no separate plain bio paragraph or icon service-cards. Purpose: anchor Finn as a Claude Code power user, tying to his real work architecting a template-based adapter code-generation system on Claude Code (CLAUDE.md configuration, custom slash commands) at Armis. The hero and Experience/Work sections already carry the "what Finn builds" narrative in plain terms, so About is free to be tool-flavored without leaving that story untold.
 
 **About — accessibility and skim requirements (non-negotiable, not a nice-to-have):**
+
 - The bio and tag text must exist as real, immediately-present text in the DOM — the typewriter effect is a visual reveal layered over already-present content (e.g. a CSS/clip or opacity-based reveal), never characters injected progressively into the DOM. Screen readers and crawlers must not have to wait on or parse an animation to get the content.
 - Under `prefers-reduced-motion`, the terminal renders fully instantly — no typewriter delay.
 - A recruiter skimming for 10 seconds should not be blocked on an animation to read the bio; if the chosen animation timing can't guarantee the full text is legible within roughly a second or two, shorten the animation rather than the content.
 
 **Experience** — compact case-study-lite entries (not the `react-vertical-timeline-component` library), reverse chronological:
+
 - **Armis** (lead entry, most detail): Python integration adapters connecting Armis to ServiceNow, Halo ITSM, Freshservice, CrowdStrike, Infoblox — customers described generically, no names.
 - **GetQuorum**, **Socast** below, shorter entries, same visual rhythm (thin connecting line with a small node dot per entry, echoing the Metatron motif style).
 
@@ -86,6 +89,7 @@ No separate section-divider usage: an earlier draft of this spec added a fourth 
 ## Motion
 
 Two libraries, split by job:
+
 - **GSAP** (`gsap` + `@gsap/react`'s `useGSAP` hook + `ScrollTrigger`) — for scroll-driven/scrubbed moments specifically: the Metatron's Cube line-draw in the hero. All usage is client-only, scoped via `useGSAP`, with cleanup via context revert (per the installed `gsap-react` / `gsap-scrolltrigger` skills).
 - **framer-motion** (already a dependency, kept) — for everything state-driven: entrance fades/staggers (reusing and restyling the existing `fadeIn`/`textVariant` utils in `utils/motion.ts`), hover/border transitions on cards, the theme-toggle crossfade, and the About terminal's typewriter reveal.
 

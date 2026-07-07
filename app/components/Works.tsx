@@ -1,76 +1,93 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Tilt from "react-parallax-tilt";
-import withContainer from "./Container";
+import Container from "./Container";
 import { fadeIn, textVariant } from "@/utils/motion";
 import { projects } from "@/constants";
-import Image, { StaticImageData } from "next/image";
 import React from "react";
-import { github } from "@/public/assets";
+import MotifConnector from "./marks/MotifConnector";
+import SectionEyebrow from "./SectionEyebrow";
+import CornerBrackets from "./marks/CornerBrackets";
 
 interface ProjectCardProps {
   index: number;
   name: string;
-  description: string;
-  tags: { name: string; color: string }[];
-  image: StaticImageData;
+  problem: string;
+  architecture: string;
+  outcome: string;
+  tags: { name: string }[];
   source_code_link: string;
-  key: number;
 }
+
 const ProjectCard: React.FC<ProjectCardProps> = ({
   index,
   name,
-  description,
+  problem,
+  architecture,
+  outcome,
   tags,
-  image,
   source_code_link,
 }) => {
   return (
-    <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
-      <Tilt
-        data-options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full"
-      >
-        <div className="relative w-full h-[230px]">
-          <Image
-            src={image}
-            alt={name}
-            className="object-cover rounded-2xl"
-            fill
-          />
+    <motion.div variants={fadeIn("up", "tween", index * 0.1, 0.6)}>
+      <div className="relative border border-line rounded-md bg-surface p-8 sm:p-10 transition-[border-color,transform,box-shadow] duration-300 hover:border-gold-dim hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-24px_rgba(0,0,0,0.35)]">
+        <CornerBrackets />
+        <div className="flex items-start justify-between gap-4">
+          <p className="font-mono text-[13px] text-gold tracking-wide">
+            case study — {String(index + 1).padStart(2, "0")}
+          </p>
+          <a
+            href={source_code_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 whitespace-nowrap font-mono text-[12px] text-gold border border-gold-dim rounded-full px-3 py-1 hover:bg-gold hover:text-bg transition-colors"
+          >
+            View project ↗
+          </a>
+        </div>
+        <h3 className="font-display text-[24px] sm:text-[28px] mt-2">
+          <a
+            href={source_code_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:underline"
+          >
+            {name}
+          </a>
+        </h3>
 
-          <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
-            <div
-              className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-              onClick={() => window.open(source_code_link, "_blank")}
-            >
-              <Image
-                src={github}
-                alt="github"
-                className=" w-1/2 h-1/2 object-contain"
-              />
-            </div>
+        <div className="grid sm:grid-cols-3 gap-7 mt-8 pt-7 border-t border-line">
+          <div>
+            <h4 className="font-mono text-[12px] uppercase tracking-wider text-muted mb-2">
+              Problem
+            </h4>
+            <p className="text-[14.5px] leading-[1.6]">{problem}</p>
+          </div>
+          <div>
+            <h4 className="font-mono text-[12px] uppercase tracking-wider text-muted mb-2">
+              Architecture
+            </h4>
+            <p className="text-[14.5px] leading-[1.6]">{architecture}</p>
+          </div>
+          <div>
+            <h4 className="font-mono text-[12px] uppercase tracking-wider text-muted mb-2">
+              Outcome
+            </h4>
+            <p className="text-[14.5px] leading-[1.6]">{outcome}</p>
           </div>
         </div>
 
-        <div className="mt-5">
-          <h3 className="text-white font-bold text-[24px]">{name}</h3>
-          <p className="mt-2 text-secondary text-[14px]">{description}</p>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5 mt-7">
           {tags.map((tag) => (
-            <p key={tag.name} className={`text-[14px] ${tag.color}`}>
+            <span
+              key={tag.name}
+              className="font-mono text-[12px] text-gold border border-gold-dim rounded-full px-3 py-1"
+            >
               #{tag.name}
-            </p>
+            </span>
           ))}
         </div>
-      </Tilt>
+      </div>
     </motion.div>
   );
 };
@@ -79,30 +96,30 @@ const Works = () => {
   return (
     <>
       <motion.div variants={textVariant()}>
-        <p className="section-sub-text">My works</p>
-        <h2 className="section-head-text">Projects.</h2>
+        <SectionEyebrow glyph="stack">My works</SectionEyebrow>
+        <h2 className="section-head-text">Work.</h2>
       </motion.div>
 
-      <div className="w-full flex">
-        <motion.p
-          variants={fadeIn("", "", 0.1, 1)}
-          className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
-        >
-          Following projects showcases my skills and experience through
-          real-world examples of my work. Each project is briefly described with
-          links to the websites and live demos in it. It reflects my ability to
-          solve complex problems, work with different technologies, and manage
-          projects effectively.
-        </motion.p>
-      </div>
+      <motion.p
+        variants={fadeIn("", "", 0.1, 1)}
+        className="mt-4 text-muted text-[16px] max-w-2xl leading-[1.6]"
+      >
+        Personal projects built end-to-end — full-stack range, presented as
+        case studies rather than a screenshot gallery.
+      </motion.p>
 
-      <div className="mt-20 flex flex-wrap gap-7">
+      <div className="mt-16 flex flex-col gap-8">
         {projects.map((project, index) => (
-          <ProjectCard key={index} {...project} index={index} />
+          <React.Fragment key={project.name}>
+            {index > 0 && (
+              <MotifConnector className="w-full h-4 text-gold-dim" />
+            )}
+            <ProjectCard {...project} index={index} />
+          </React.Fragment>
         ))}
       </div>
     </>
   );
 };
 
-export default withContainer(Works, "work");
+export default Container(Works, "work");

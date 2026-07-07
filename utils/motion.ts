@@ -1,15 +1,23 @@
+/**
+ * Shared framer-motion variants. One easing curve (a smooth deceleration)
+ * and short travel distances everywhere — reveals should read as content
+ * "settling into place", not flying in. The old template values (50–100px
+ * offsets, springy bounce) are what made scroll reveals feel janky.
+ */
+const EASE = [0.22, 1, 0.36, 1];
+
 export const textVariant = (delay?: number) => {
   return {
     hidden: {
-      y: -50,
+      y: 14,
       opacity: 0,
     },
     show: {
       y: 0,
       opacity: 1,
       transition: {
-        type: "spring",
-        duration: 1.25,
+        duration: 0.6,
+        ease: EASE,
         delay: delay,
       },
     },
@@ -24,8 +32,8 @@ export const fadeIn = (
 ) => {
   return {
     hidden: {
-      x: direction === "left" ? 100 : direction === "right" ? -100 : 0,
-      y: direction === "up" ? 100 : direction === "down" ? -100 : 0,
+      x: direction === "left" ? 24 : direction === "right" ? -24 : 0,
+      y: direction === "up" ? 18 : direction === "down" ? -18 : 0,
       opacity: 0,
     },
     show: {
@@ -33,10 +41,11 @@ export const fadeIn = (
       y: 0,
       opacity: 1,
       transition: {
-        type: type,
+        type: "tween",
         delay: delay,
-        duration: duration,
-        ease: "easeOut",
+        // Long durations + travel reads as lag; cap so fades stay crisp.
+        duration: Math.min(duration, 0.7),
+        ease: EASE,
       },
     },
   };
@@ -45,7 +54,7 @@ export const fadeIn = (
 export const zoomIn = (delay: number, duration: number) => {
   return {
     hidden: {
-      scale: 0,
+      scale: 0.95,
       opacity: 0,
     },
     show: {
@@ -55,7 +64,7 @@ export const zoomIn = (delay: number, duration: number) => {
         type: "tween",
         delay: delay,
         duration: duration,
-        ease: "easeOut",
+        ease: EASE,
       },
     },
   };
@@ -69,17 +78,19 @@ export const slideIn = (
 ) => {
   return {
     hidden: {
-      x: direction === "left" ? "-100%" : direction === "right" ? "100%" : 0,
-      y: direction === "up" ? "100%" : direction === "down" ? "100%" : 0,
+      x: direction === "left" ? -32 : direction === "right" ? 32 : 0,
+      y: direction === "up" ? 32 : direction === "down" ? -32 : 0,
+      opacity: 0,
     },
     show: {
       x: 0,
       y: 0,
+      opacity: 1,
       transition: {
-        type: type,
+        type: "tween",
         delay: delay,
         duration: duration,
-        ease: "easeOut",
+        ease: EASE,
       },
     },
   };
@@ -93,7 +104,7 @@ export const staggerContainer = (
     hidden: {},
     show: {
       transition: {
-        staggerChildren: staggerChildren,
+        staggerChildren: staggerChildren ?? 0.08,
         delayChildren: delayChildren || 0,
       },
     },

@@ -1,28 +1,22 @@
-import Hero from "@/app/components/Hero";
+import CinematicHero from "@/app/components/cinematic/CinematicHero";
 import Navbar from "@/app/components/Navbar";
 import About from "@/app/components/About";
 import Experience from "@/app/components/Experience";
-import Tech from "@/app/components/Tech";
 import Works from "@/app/components/Works";
 import Contact from "@/app/components/Contact";
-import Stars from "@/app/components/canvas/Stars";
+import Footer from "@/app/components/Footer";
 
 export default function Home() {
   return (
     <>
-      <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-        <Navbar />
-        <Hero />
-      </div>
-      <div className="bg-primary">
+      <Navbar />
+      <CinematicHero />
+      <div>
         <About />
         <Experience />
-        <Tech />
         <Works />
-        <div className="relative z-0">
-          <Contact />
-          <Stars />
-        </div>
+        <Contact />
+        <Footer />
       </div>
     </>
   );
