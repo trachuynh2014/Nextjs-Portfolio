@@ -1,8 +1,105 @@
-export const navLinks = [
-  { id: "about", title: "About" },
-  { id: "experience", title: "Experience" },
-  { id: "work", title: "Work" },
-  { id: "contact", title: "Contact" },
+// Set your Upwork profile URL here; the "Hire me on Upwork" button shows once it's filled.
+export const UPWORK_URL = "";
+
+export const profile = {
+  name: "Finn Huynh",
+  headline: "AI Automation & Integration Engineer",
+  tagline: "I connect the systems your business already runs on, and put AI to work between them.",
+  bio: "Integration engineer at Armis, a ServiceNow company. I build the Python pipelines that sync assets, alerts and tickets between enterprise platforms for global brands, and I use LLM agents to ship them faster.",
+  location: "Toronto, Canada · Works in English & Vietnamese",
+  email: "finnhuynhtech@gmail.com",
+  links: [
+    { label: "GitHub", href: "https://github.com/trachuynh2014", icon: "/icons/github.svg" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/finn-huynh/", icon: "/icons/linkedin.png" },
+  ],
+};
+
+export const stats = [
+  { value: "5+", label: "years shipping software" },
+  { value: "9", label: "enterprise platforms integrated" },
+  { value: "28", label: "global brands served" },
+  { value: "18", label: "skills earned on ServiceNow" },
+];
+
+export const pains = [
+  "Your team copies data between two tools by hand every week.",
+  "You want an LLM in a workflow but don't know where it will break.",
+  "A vendor API is undocumented, rate limited, or just flaky.",
+  "You need someone who can explain the plan to both engineers and executives.",
+];
+
+export const services = [
+  {
+    title: "AI automation & agents",
+    body: "LLM agents and prompt pipelines wired into your real data, with failure modes mapped and guardrails in place before launch.",
+    tools: ["Claude", "LLMs", "Prompt engineering", "Python"],
+  },
+  {
+    title: "API & platform integrations",
+    body: "Bidirectional syncs between ITSM, security and SaaS tools. Pagination, rate limits, retries and idempotent writes handled.",
+    tools: ["REST APIs", "Webhooks", "Python", "ServiceNow"],
+  },
+  {
+    title: "Solution architecture",
+    body: "Requirements turned into a system design you can build on: data mappings, workflows, privacy and risk called out up front.",
+    tools: ["Requirements analysis", "Data privacy", "AWS"],
+  },
+  {
+    title: "Technical consulting",
+    body: "Process reviews, AI readiness assessments and clear technical presentations for teams deciding what to automate next.",
+    tools: ["Process improvement", "AI risk", "Workshops"],
+  },
+];
+
+export const skillGroups = [
+  {
+    title: "AI",
+    items: [
+      "Agentic AI failure mode analysis",
+      "AI risk management",
+      "Large language models",
+      "Prompt engineering",
+      "Innovative problem solving for AI",
+      "Strategic & conceptual AI expertise",
+      "AI literacy",
+      "AI augmented work",
+    ],
+  },
+  {
+    title: "Engineering",
+    items: [
+      "Platform integration",
+      "Solution architecture",
+      "Data privacy",
+      "Agile development methods",
+    ],
+  },
+  {
+    title: "Consulting",
+    items: [
+      "Technical consulting",
+      "Technical presentations",
+      "Business requirements analysis",
+      "Business process improvement",
+      "Analytical thinking",
+      "Critical thinking",
+    ],
+  },
+];
+
+export const stack = [
+  { name: "Python", icon: "python" },
+  { name: "TypeScript", icon: "typescript" },
+  { name: "Node.js", icon: "nodedotjs" },
+  { name: "React", icon: "react" },
+  { name: "Next.js", icon: "nextdotjs" },
+  { name: "PostgreSQL", icon: "postgresql" },
+  { name: "MongoDB", icon: "mongodb" },
+  { name: "Docker", icon: "docker" },
+  { name: "GitHub Actions", icon: "githubactions" },
+  { name: "Claude Code", icon: "claude" },
+  { name: "Splunk", icon: "splunk" },
+  { name: "Jira", icon: "jira" },
 ];
 
 const technologies: { name: string; slug?: string }[] = [
@@ -26,134 +123,128 @@ const technologies: { name: string; slug?: string }[] = [
   { name: "SQL" },
 ];
 
-const softSkills = [
-  "Stakeholder communication",
-  "De-escalating technical incidents",
-  "Translating technical issues for non-technical audiences",
-  "Cross-functional collaboration",
-  "Customer relationship management",
-  "Requirements gathering",
-];
-
 const integrationPlatforms = [
-  "ServiceNow",
-  "Halo ITSM",
-  "Freshservice",
-  "CrowdStrike",
-  "Infoblox",
-  "Jira Assets",
-  "Splunk",
+  { name: "Armis Centrix", logo: "/logos/armis.png" },
+  { name: "ServiceNow", logo: "/logos/servicenow.png" },
+  { name: "Halo ITSM", logo: "/logos/haloitsm.png" },
+  { name: "Freshservice", logo: "/logos/freshservice.png" },
+  { name: "CrowdStrike", logo: "/logos/crowdstrike.png" },
+  { name: "Infoblox", logo: "/logos/infoblox.png" },
+  { name: "Jira Assets", logo: "/logos/jira.svg" },
+  { name: "Splunk", logo: "/logos/splunk.svg" },
+  { name: "Snowflake", logo: "/logos/snowflake.svg" },
 ];
 
 const enterpriseBrands = [
-  "Red Bull",
-  "FedEx",
-  "Ingersoll Rand",
-  "ASFINAG",
-  "BMW",
-  "Caesars Entertainment",
-  "Intel",
-  "NVDIA",
-  "AT&T",
-  "Allegro",
+  { name: "NVIDIA", logo: "/logos/nvidia.svg" },
+  { name: "BMW", logo: "/logos/bmw.svg" },
+  { name: "Boeing", logo: "/logos/boeing.svg" },
+  { name: "PayPal", logo: "/logos/paypal.svg" },
+  { name: "Intel", logo: "/logos/intel.svg" },
+  { name: "AT&T", logo: "/logos/atandt.svg" },
+  { name: "FedEx", logo: "/logos/fedex.svg" },
+  { name: "United Airlines", logo: "/logos/unitedairlines.svg" },
+  { name: "Delta Air Lines", logo: "/logos/delta.svg" },
+  { name: "Costco", logo: "/logos/costco.svg" },
+  { name: "Red Bull", logo: "/logos/redbull.svg" },
+  { name: "Abbott", logo: "/logos/abbott.svg" },
+  { name: "Mondelēz", logo: "/logos/mondelez.svg" },
+  { name: "Equinix", logo: "/logos/equinix.svg" },
+  { name: "Brookfield", logo: "/logos/brookfield.svg" },
+  { name: "Penguin Random House", logo: "/logos/penguinrandomhouse.svg" },
+  { name: "Alcon", logo: "/logos/alcon.svg" },
+  { name: "Ecolab", logo: "/logos/ecolab.svg" },
+  { name: "Centene", logo: "/logos/centene.svg" },
+  { name: "Cencora", logo: "/logos/cencora.png" },
+  { name: "Elanco", logo: "/logos/elanco.svg" },
+  { name: "Adient", logo: "/logos/adient.svg" },
+  { name: "Ingersoll Rand", logo: "/logos/ingersollrand.svg" },
+  { name: "Caesars Entertainment", logo: "/logos/caesars.png" },
+  { name: "ASFINAG", logo: "/logos/asfinag.svg" },
+  { name: "Allegro", logo: "/logos/allegro.svg" },
+  { name: "USZ", logo: "/logos/usz.svg" },
+  { name: "Allied REIT", logo: "/logos/alliedreit.png" },
 ];
 
-const experiences = [
+const experiences: {
+  title: string;
+  company_name: string;
+  logo: string;
+  date: string;
+  url?: string;
+  lead?: boolean;
+  points: string[];
+}[] = [
   {
     title: "Software Engineer, Integrations",
     company_name: "Armis → ServiceNow",
-    date: "Nov 2024 — Present",
+    logo: "/logos/armis.png",
+    date: "Nov 2024 to Present",
     url: "https://www.armis.com",
     lead: true,
     points: [
-      "Design and build the Python integrations connecting Armis to enterprise ITSM and security platforms — ServiceNow, Halo ITSM, Freshservice, CrowdStrike, Infoblox, and more — engineering the bidirectional pipelines that sync assets, alerts, and records between systems in production.",
-      "Own integrations end to end: reverse-engineering third-party REST APIs, modeling the data mappings and transforms between systems, and building resilient push/pull sync logic — pagination, rate-limit handling, retries, idempotent writes — that holds up at enterprise data volumes.",
-      "Translate customer requirements into bespoke integration logic — custom field mappings, filtering, and workflow rules — partnering directly with enterprise security and IT-operations teams to deploy and support their environments.",
-      "Built a template-driven code-generation system on Claude Code (CLAUDE.md configuration + custom slash commands) that scaffolds new adapters, standardizing patterns and eliminating boilerplate across the integration catalog.",
+      "Build the Python integrations that connect Armis to ServiceNow, Halo ITSM, Freshservice, CrowdStrike, Infoblox and more, syncing assets, alerts and records in production.",
+      "Turn customer requirements into custom field mappings, filters and workflow rules, and generate new adapters from templates with Claude Code.",
     ],
   },
   {
     title: "Full Stack Engineer",
     company_name: "PLAN0 AI",
-    date: "Oct 2023 — Oct 2024",
+    logo: "/logos/plan0.png",
+    url: "https://plan0.ai/",
+    date: "Oct 2023 to Oct 2024",
     points: [
-      "Owned design and delivery of the company's cloud platform end to end — client-facing products, backend services, and the AWS infrastructure beneath them — modernizing legacy digital experiences to move the business forward.",
-      "Engineered event-driven data-processing pipelines on AWS, orchestrating Lambda functions, ONNX inference models, and SQS queues into a resilient workflow that streamlined data throughput and improved system performance and reliability.",
-      "Built and integrated the platform's service APIs, composing multiple AWS services and ML models into cohesive, secure end-to-end data flows.",
-      "Established CI/CD pipelines and deployment automation across frontend and backend, lifting deployment efficiency ~30% and materially cutting operational cost.",
+      "Owned the cloud platform end to end: client products, backend services and the AWS infrastructure under them.",
+      "Built event driven pipelines on AWS (Lambda, SQS, ONNX models) and CI/CD that made deployments about 30% more efficient.",
     ],
   },
   {
     title: "Full Stack Web Developer",
     company_name: "GetQuorum",
-    date: "Sep 2021 – Aug 2022",
+    logo: "/logos/getquorum.png",
+    date: "Sep 2021 to Aug 2022",
     url: "https://www.getquorum.com",
     points: [
-      "Designed and built new internal REST API endpoints, cutting data processing time by 30%.",
-      "Built a responsive frontend for a new virtual-meeting platform, improving user engagement by 40% and cutting load times by 32%.",
+      "Built internal REST APIs that cut data processing time by 30%, and a virtual meeting frontend that loads 32% faster.",
     ],
   },
   {
     title: "Junior Web Developer",
     company_name: "Socast",
-    date: "June 2021 – Aug 2021",
+    logo: "/logos/socast.png",
+    date: "June 2021 to Aug 2021",
     url: "https://www.socastdigital.com",
     points: [
-      "Spearheaded new platform features, contributing to design and architectural decisions that increased user engagement by 35%.",
-      "Developed custom WordPress themes, widgets, and shortcodes, reducing page load times by 20% and improving SEO.",
+      "Shipped platform features and custom WordPress themes that lifted engagement by 35% and cut page load times by 20%.",
     ],
   },
 ];
 
-const projects = [
+const projects: {
+  name: string;
+  problem: string;
+  architecture: string;
+  outcome: string;
+  tags: { name: string }[];
+  source_code_link: string;
+  logo?: string;
+}[] = [
   {
-    name: "Finn's Stays",
+    name: "Level Up Words",
     problem:
-      "Travelers needed a single place to search, book, and manage property rentals across providers without juggling multiple sites.",
+      "IELTS candidates practise Writing Task 2 without knowing which mistakes are costing them marks.",
     architecture:
-      "Next.js frontend with a MongoDB-backed booking system and a Tailwind CSS UI, deployed on Vercel.",
+      "Essay checker that estimates a band per criterion and turns each learner's mistakes into practice.",
     outcome:
-      "A working end-to-end booking flow — search, reservation, and management.",
-    tags: [{ name: "nextjs" }, { name: "mongodb" }, { name: "tailwind" }],
-    source_code_link: "https://finn-stay.vercel.app/",
-  },
-  {
-    name: "Finn's Music",
-    problem:
-      "Wanted to explore building a full audio-streaming experience — library browsing, playback, and personalized recommendations — from scratch.",
-    architecture:
-      "Next.js app backed by PostgreSQL, with a recommendation layer driven by listening history.",
-    outcome:
-      "A functional streaming interface covering playback, library management, and recommendations.",
-    tags: [{ name: "nextjs" }, { name: "postgresql" }, { name: "tailwind" }],
-    source_code_link: "https://finn-spotify.vercel.app",
-  },
-  {
-    name: "Colorify",
-    problem:
-      "Designers needed a fast way to pull a usable color palette from a company's brand without manually sampling a logo.",
-    architecture:
-      "Next.js frontend calling the OpenAI API to infer brand colors from a company name, with axios handling requests.",
-    outcome:
-      "A simple tool that returns copyable hex codes for a brand's palette in one request.",
-    tags: [{ name: "nextjs" }, { name: "openai" }, { name: "axios" }],
-    source_code_link: "https://finn-colorify.vercel.app/",
-  },
-  {
-    name: "Finn's Movies",
-    problem:
-      "Streaming's growth left a gap for a focused space to review and discuss recently watched movies and shows.",
-    architecture:
-      "PHP-based hub for reviews and commentary, styled with vanilla CSS/HTML for a lightweight, fast-loading community site.",
-    outcome: "A working community review hub for movie and TV discussion.",
-    tags: [{ name: "php" }, { name: "css" }, { name: "html" }],
-    source_code_link: "https://raynorelgie.com/MovieCrunchers/",
+      "IELTS Writing Task 2 essay check: an estimated band per criterion, the mistakes that cost marks, and practice built from them.",
+    tags: [{ name: "ai" }, { name: "edtech" }],
+    source_code_link: "https://levelupwords.com/",
+    logo: "/logos/levelupwords.png",
   },
 ];
 
 export {
   technologies,
-  softSkills,
   experiences,
   projects,
   integrationPlatforms,

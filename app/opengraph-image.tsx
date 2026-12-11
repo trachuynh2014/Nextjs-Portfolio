@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/server";
 
 export const runtime = "edge";
-export const alt = "Finn Huynh — Software Engineer, Integrations";
+export const alt = "Finn Huynh — AI Automation & Integration Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,8 +15,8 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "center",
         padding: "80px",
-        background: "#0c0c0d",
-        color: "#f2efe7",
+        background: "#ffffff",
+        color: "#0a0a0a",
         fontSize: 28,
       }}
     >
@@ -25,16 +25,16 @@ export default function OpengraphImage() {
           display: "flex",
           fontSize: 22,
           letterSpacing: 2,
-          color: "#80b6a1",
+          color: "#737373",
           textTransform: "uppercase",
           marginBottom: 24,
         }}
       >
-        Software Engineer, Integrations · ServiceNow (Armis)
+        AI Automation & Integration Engineer
       </div>
       <div style={{ display: "flex", fontSize: 64, lineHeight: 1.15 }}>
-        Building the quiet infrastructure that lets enterprise systems talk to
-        each other.
+        I connect the systems your business already runs on, and put AI to
+        work between them.
       </div>
       <div
         style={{
