@@ -279,6 +279,7 @@ const experiences: {
   title: string;
   company_name: string;
   logo: string;
+  badge?: string;
   date: string;
   url?: string;
   lead?: boolean;
@@ -287,7 +288,8 @@ const experiences: {
   {
     title: "Software Engineer, Integrations",
     company_name: "Armis → ServiceNow",
-    logo: "/logos/armis.png",
+    logo: "/logos/servicenow.png",
+    badge: "/logos/armis.png",
     date: "Nov 2024 to Present",
     url: "https://www.armis.com",
     lead: true,

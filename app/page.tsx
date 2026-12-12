@@ -334,13 +334,24 @@ export default function Home() {
                       : {})}
                     className="card flex gap-4 p-4"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      loading="lazy"
-                      src={e.logo}
-                      alt=""
-                      className="h-10 w-10 shrink-0 rounded-lg bg-white object-contain p-1 shadow-[0_0_0_1px_#0000000f]"
-                    />
+                    <span className="relative h-10 w-10 shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        loading="lazy"
+                        src={e.logo}
+                        alt=""
+                        className="h-10 w-10 rounded-lg bg-white object-contain p-1 shadow-[0_0_0_1px_#0000000f]"
+                      />
+                      {e.badge && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          loading="lazy"
+                          src={e.badge}
+                          alt=""
+                          className="absolute -bottom-1.5 -right-1.5 h-5 w-5 rounded-md bg-white object-contain p-0.5 ring-2 ring-surface"
+                        />
+                      )}
+                    </span>
                     <div className="min-w-0">
                       <p className="font-semibold">
                         {e.title}{" "}
