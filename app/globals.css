@@ -8,10 +8,13 @@
   --surface: #ffffff;
   --soft: #f5f5f5;
   --line: #e5e5e5;
+  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Crect width='1' height='1' fill='%23e0e0e0'/%3E%3C/svg%3E");
+  --dots-strong: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='1' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");
   --text: #0a0a0a;
   --muted: #737373;
   --gold: #171717; /* legacy name: the one "accent" is ink, like marclou */
   --live: #35c26d;
+  --live-text: #15803d;
   --shadow: 0 0 0 1px #0000000f, 0 1px 2px -1px #0000000f, 0 2px 4px 0 #0000000a;
   --shadow-hover: 0 0 0 1px #00000014, 0 1px 2px -1px #00000014, 0 2px 4px 0 #0000000f;
 }
@@ -22,16 +25,21 @@
   --surface: #171717;
   --soft: #262626;
   --line: #ffffff1a;
+  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Crect width='1' height='1' fill='%232a2a2a'/%3E%3C/svg%3E");
+  --dots-strong: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='1' height='1' fill='%234a4a4a'/%3E%3C/svg%3E");
   --text: #fafafa;
   --muted: #a1a1a1;
   --gold: #e5e5e5;
   --live: #47cf79;
+  --live-text: #47cf79;
   --shadow: 0 0 0 1px #ffffff14;
   --shadow-hover: 0 0 0 1px #ffffff21;
 }
 
 html {
-  background: var(--bg);
+  background-color: var(--bg);
+  /* Subtle dot field behind the whole page. */
+  background-image: var(--dots);
   color: var(--text);
   scroll-behavior: smooth;
 }
@@ -42,6 +50,12 @@ html {
   outline-offset: 2px;
 }
 
+/* Denser, stronger dot field for a featured panel. */
+.dot-field {
+  background-color: var(--bg);
+  background-image: var(--dots-strong);
+}
+
 .card {
   border-radius: 0.625rem;
   background: var(--surface);
@@ -50,8 +64,11 @@ html {
 }
 /* Hover effects only for real pointers, so taps on phones don't leave cards "stuck" lifted. */
 @media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    box-shadow: var(--shadow), inset 0 0 0 1px color-mix(in srgb, var(--live) 45%, transparent);
+  }
   a.card:hover {
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow-hover), inset 0 0 0 1px color-mix(in srgb, var(--live) 45%, transparent);
     transform: translateY(-2px);
   }
   .btn-primary:hover { opacity: 0.85; }
@@ -77,6 +94,7 @@ html {
 }
 
 @media print {
+  html, .dot-field { background-image: none; }
   @page { margin: 0.75in; }
   :root {
     --bg: #ffffff;
@@ -95,9 +113,6 @@ html {
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(10px); }
-}
-@keyframes flow {
-  to { stroke-dashoffset: -16; }
 }
 @keyframes hub-ring {
   from { transform: scale(1); opacity: 0.5; }
@@ -129,12 +144,6 @@ html {
     }
   }
 
-  .flow-in, .flow-out {
-    stroke-dasharray: 3 5;
-    animation: flow 1.2s linear infinite;
-  }
-  .flow-out { animation-direction: reverse; }
-  .hub-ring { animation: hub-ring 2.4s var(--ease-out) infinite; }
   .pulse-ring { animation: hub-ring 2.4s var(--ease-out) infinite; }
 }
 

@@ -27,15 +27,7 @@ const SERVICE_ICONS: IconName[] = [
   "window",
   "braces",
 ];
-const PAIN_ICONS: IconName[] = [
-  "users",
-  "sync",
-  "sparkles",
-  "alert",
-  "window",
-  "braces",
-  "message",
-];
+const PAIN_ICONS: IconName[] = ["users", "plug", "shield", "layers", "rocket", "sparkles", "sync"];
 const SECTION_ICONS: Record<string, IconName> = {
   security: "shield",
   hire: "target",
@@ -45,7 +37,6 @@ const SECTION_ICONS: Record<string, IconName> = {
   clients: "building",
   platforms: "network",
   skills: "award",
-  stack: "terminal",
   projects: "rocket",
   contact: "mail",
 };
@@ -210,7 +201,7 @@ export default function Home() {
               className="card rise p-4"
               style={{ "--i": i + 3 } as React.CSSProperties}
             >
-              <p className="text-3xl font-semibold tracking-tight tabular-nums">
+              <p className="text-3xl font-semibold tracking-tight tabular-nums text-[color:var(--live-text)]">
                 <CountUp value={s.value} />
               </p>
               <p className="mt-1 text-sm text-muted">{s.label}</p>
@@ -375,7 +366,7 @@ export default function Home() {
 
         <Section
           id="clients"
-          title="Brands I've delivered for"
+          title="Brands I've worked with"
           aside={enterpriseBrands.length}
         >
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-5">
@@ -407,27 +398,20 @@ export default function Home() {
           <IntegrationHub />
         </Section>
 
-        <Section
-          id="skills"
-          title="Skills"
-          aside={
-            <span className="rounded-full bg-[#63df4e] px-2.5 py-1 text-xs font-semibold text-[#0a0a0a]">
-              Earned on ServiceNow
-            </span>
-          }
-        >
+        <Section id="skills" title="Skills & stack">
           <div className="space-y-5">
+            <h3 className="flex flex-wrap items-center gap-2 font-semibold">
+              Skills
+              <span className="rounded-full bg-[#63df4e] px-2.5 py-1 text-xs font-semibold text-[#0a0a0a]">
+                Earned on ServiceNow
+              </span>
+            </h3>
             {skillGroups.map((g) => (
               <div key={g.title}>
-                <h3 className="mb-2 text-sm font-medium text-muted">
-                  {g.title}
-                </h3>
+                <h4 className="mb-2 text-sm font-medium text-muted">{g.title}</h4>
                 <ul className="flex flex-wrap gap-2">
                   {g.items.map((s) => (
-                    <li
-                      key={s}
-                      className="rounded-full bg-soft px-3 py-1 text-sm"
-                    >
+                    <li key={s} className="rounded-full bg-soft px-3 py-1 text-sm">
                       {s}
                     </li>
                   ))}
@@ -435,23 +419,14 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </Section>
 
-        <Section id="stack" title="Stack">
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 xl:grid-cols-6">
+          <h3 className="mb-3 mt-10 font-semibold">Tools I&apos;m familiar with</h3>
+          <ul className="flex flex-wrap gap-2">
             {stack.map((t) => (
-              <li
-                key={t.name}
-                className="card flex flex-col items-center gap-2 p-4 text-center text-xs"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white p-1.5">
+              <li key={t.name} className="card flex items-center gap-2 py-1.5 pl-1.5 pr-3 text-sm">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-white p-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    loading="lazy"
-                    src={`/icons/${t.icon}.svg`}
-                    alt=""
-                    className="max-h-full max-w-full"
-                  />
+                  <img loading="lazy" src={`/icons/${t.icon}.svg`} alt="" className="max-h-full max-w-full" />
                 </span>
                 {t.name}
               </li>
