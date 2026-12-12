@@ -36,10 +36,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Theme follows the visitor's clock (dark 7pm to 7am); a manual toggle lasts for the visit. Runs before paint, so no flash. */}
+        {/* Theme follows the visitor's clock (dark 7pm to 7am); the toggle is never saved, so every load starts from the clock. Runs before paint, so no flash. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=sessionStorage.getItem("theme"),h=new Date().getHours();if(t==="dark"||(!t&&(h>=19||h<7)))document.documentElement.classList.add("dark")}catch(e){}`,
+            __html: `try{var h=new Date().getHours();if(h>=19||h<7)document.documentElement.classList.add("dark")}catch(e){}`,
           }}
         />
       </head>

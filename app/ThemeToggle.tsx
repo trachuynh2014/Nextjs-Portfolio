@@ -1,10 +1,8 @@
 "use client";
 
 export default function ThemeToggle() {
-  const toggle = () => {
-    const dark = document.documentElement.classList.toggle("dark");
-    sessionStorage.setItem("theme", dark ? "dark" : "light");
-  };
+  // Not saved: every page load goes back to the time based default.
+  const toggle = () => document.documentElement.classList.toggle("dark");
   return (
     <button
       onClick={toggle}
