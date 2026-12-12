@@ -22,6 +22,7 @@ export const stats = [
 ];
 
 export const pains = [
+  "You need someone deeply technical who also understands your business goals, like a forward deployed engineer working inside your team.",
   "Your team copies data between two tools by hand every week.",
   "You want an LLM in a workflow but don't know where it will break.",
   "A vendor API is undocumented, rate limited, or just flaky.",
@@ -86,6 +87,35 @@ export const skillGroups = [
     ],
   },
 ];
+
+// Level Up Words case study. Every figure is from the live site or the repo's own measurements
+// (calibration note in levelupwords-site/src/check-engine.js). Add user/revenue numbers only when real.
+export const caseStudy = {
+  name: "Level Up Words",
+  url: "https://levelupwords.com/",
+  logo: "/logos/levelupwords.png",
+  tagline: "An AI essay checker for IELTS Writing Task 2, built and run solo.",
+  stats: [
+    { value: "0.89", label: "correlation with examiner band scores" },
+    { value: "39", label: "examiner scored essays used to calibrate it" },
+    { value: "US$0.42", label: "per essay check, first check free" },
+  ],
+  blocks: [
+    {
+      title: "Problem",
+      body: "IELTS candidates write practice essays but can't tell which mistakes cost them marks, and a human tutor for every essay is expensive.",
+    },
+    {
+      title: "What I built",
+      body: "A checker that gives an estimated band for each of the four official criteria, quotes every mistake with its fix and the rule behind it, then spots repeated mistake types and turns them into practice.",
+    },
+    {
+      title: "How it stays reliable",
+      body: "I measured the model against examiner scored essays and corrected its bias, which cut the average error from 0.92 to 0.64 of a band. Essays are treated as data, never instructions, and a daily AI spend cap plus rate limits keep costs safe.",
+    },
+  ],
+  tools: ["Claude API", "Cloudflare Workers", "D1", "Stripe", "Resend"],
+};
 
 export const stack = [
   { name: "Python", icon: "python" },
@@ -220,33 +250,9 @@ const experiences: {
   },
 ];
 
-const projects: {
-  name: string;
-  problem: string;
-  architecture: string;
-  outcome: string;
-  tags: { name: string }[];
-  source_code_link: string;
-  logo?: string;
-}[] = [
-  {
-    name: "Level Up Words",
-    problem:
-      "IELTS candidates practise Writing Task 2 without knowing which mistakes are costing them marks.",
-    architecture:
-      "Essay checker that estimates a band per criterion and turns each learner's mistakes into practice.",
-    outcome:
-      "IELTS Writing Task 2 essay check: an estimated band per criterion, the mistakes that cost marks, and practice built from them.",
-    tags: [{ name: "ai" }, { name: "edtech" }],
-    source_code_link: "https://levelupwords.com/",
-    logo: "/logos/levelupwords.png",
-  },
-];
-
 export {
   technologies,
   experiences,
-  projects,
   integrationPlatforms,
   enterpriseBrands,
 };

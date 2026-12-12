@@ -11,9 +11,9 @@ import {
   skillGroups,
   stack,
   experiences,
-  projects,
   integrationPlatforms,
   enterpriseBrands,
+  caseStudy,
 } from "@/constants";
 
 const Section = ({
@@ -125,8 +125,11 @@ export default function Home() {
 
         <Section id="hire" title="Hire me when">
           <ul className="grid gap-3 sm:grid-cols-2">
-            {pains.map((p) => (
-              <li key={p} className="card flex gap-3 p-4 text-sm leading-relaxed">
+            {pains.map((p, i) => (
+              <li
+                key={p}
+                className={`card flex gap-3 p-4 text-sm leading-relaxed ${i === 0 ? "font-medium sm:col-span-2" : ""}`}
+              >
                 <span aria-hidden className="text-live">✓</span>
                 {p}
               </li>
@@ -236,25 +239,48 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="projects" title="My startup">
-          <ul className="space-y-3">
-            {projects.map((p) => (
-              <li key={p.name}>
-                <a href={p.source_code_link} target="_blank" rel="noopener noreferrer" className="card flex gap-4 p-4">
-                  {p.logo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img loading="lazy" src={p.logo} alt="" className="h-10 w-10 shrink-0 rounded-lg" />
-                  ) : (
-                    <Monogram text={p.name} />
-                  )}
-                  <div className="min-w-0">
-                    <p className="font-semibold">{p.name}</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-muted">{p.outcome}</p>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
+        <Section id="projects" title="Case study: my startup">
+          <article className="card overflow-hidden">
+            <a
+              href={caseStudy.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 border-b border-line p-5"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img loading="lazy" src={caseStudy.logo} alt="" className="h-12 w-12 shrink-0 rounded-xl" />
+              <div className="min-w-0 flex-1">
+                <h3 className="font-semibold">{caseStudy.name}</h3>
+                <p className="text-sm text-muted">{caseStudy.tagline}</p>
+              </div>
+              <span className="hidden text-sm font-medium underline-offset-4 group-hover:underline sm:inline">
+                Visit site ↗
+              </span>
+            </a>
+            <ul className="grid grid-cols-1 divide-y divide-line border-b border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {caseStudy.stats.map((st) => (
+                <li key={st.label} className="p-5">
+                  <p className="text-2xl font-semibold tracking-tight tabular-nums">{st.value}</p>
+                  <p className="mt-1 text-sm text-muted">{st.label}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="grid gap-5 p-5 md:grid-cols-3">
+              {caseStudy.blocks.map((bl) => (
+                <div key={bl.title}>
+                  <h4 className="text-sm font-semibold">{bl.title}</h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{bl.body}</p>
+                </div>
+              ))}
+            </div>
+            <ul className="flex flex-wrap gap-1.5 px-5 pb-5">
+              {caseStudy.tools.map((t) => (
+                <li key={t} className="rounded-full bg-soft px-2.5 py-0.5 text-xs">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </article>
         </Section>
 
         <Section id="contact" title="Let's talk about your workflow">
