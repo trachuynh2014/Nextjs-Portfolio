@@ -44,7 +44,15 @@ const Choice = ({
   </button>
 );
 
-export default function ProjectForm({ label, primary = true }: { label: string; primary?: boolean }) {
+export default function ProjectForm({
+  label,
+  primary = true,
+  className = "",
+}: {
+  label: string;
+  primary?: boolean;
+  className?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState(0);
   const [service, setService] = useState("");
@@ -160,7 +168,7 @@ export default function ProjectForm({ label, primary = true }: { label: string; 
 
   return (
     <>
-      <button type="button" onClick={open} className={`btn ${primary ? "btn-primary" : "btn-ghost"}`}>
+      <button type="button" onClick={open} className={`btn ${primary ? "btn-primary" : "btn-ghost"} ${className}`}>
         {label}
       </button>
 

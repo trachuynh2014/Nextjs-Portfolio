@@ -3,10 +3,14 @@ export const UPWORK_URL = "";
 
 export const profile = {
   name: "Finn Huynh",
-  headline: "AI Automation & Integration Engineer",
+  headline: "AI Automation & Integration Engineer · Problem solver at heart",
   tagline: "I connect the systems your business already runs on, and put AI to work between them.",
-  bio: "Integration engineer at Armis, a ServiceNow company. I build the Python pipelines that sync assets, alerts and tickets between enterprise platforms for global brands, and I use LLM agents to ship them faster.",
-  location: "Toronto, Canada · Works in English & Vietnamese",
+  bio: "Integration engineer at Armis, a ServiceNow company. I build the Python pipelines that sync assets, alerts and tickets between enterprise platforms for global brands, and I use LLM agents to ship them faster. Before integrations, I spent years as a full stack developer building web apps, APIs and databases.",
+  location: "Toronto, Canada",
+  languages: [
+    { name: "English", flag: "/flags/ca.svg" },
+    { name: "Vietnamese", flag: "/flags/vn.svg" },
+  ],
   email: "finnhuynhtech@gmail.com",
   links: [
     { label: "GitHub", href: "https://github.com/trachuynh2014", icon: "/icons/github.svg" },
@@ -16,17 +20,20 @@ export const profile = {
 
 export const stats = [
   { value: "5+", label: "years shipping software" },
+  { value: "2+", label: "years freelancing and contracting" },
   { value: "9", label: "enterprise platforms integrated" },
   { value: "28", label: "global brands served" },
   { value: "18", label: "skills earned on ServiceNow" },
 ];
 
 export const pains = [
-  "You need someone deeply technical who also understands your business goals, like a forward deployed engineer working inside your team.",
-  "Your team copies data between two tools by hand every week.",
-  "You want an LLM in a workflow but don't know where it will break.",
-  "A vendor API is undocumented, rate limited, or just flaky.",
-  "You need someone who can explain the plan to both engineers and executives.",
+  "You need a forward deployed engineer: deeply technical, fluent in your business goals, and able to work inside your team.",
+  "Your team moves data between tools by hand every week, and it should sync on its own.",
+  "You want AI inside a real workflow, with its failure points mapped before launch.",
+  "A vendor API is undocumented, rate limited or flaky, and the integration still has to work.",
+  "You need a web app built end to end: frontend, backend, database and deployment.",
+  "You need a clean API for your product, or an SDK so other developers can adopt it.",
+  "You need one person who can explain the plan to engineers and executives alike.",
 ];
 
 export const services = [
@@ -50,6 +57,26 @@ export const services = [
     body: "Process reviews, AI readiness assessments and clear technical presentations for teams deciding what to automate next.",
     tools: ["Process improvement", "AI risk", "Workshops"],
   },
+  {
+    title: "Full stack web apps",
+    body: "Production web apps from database to UI: responsive frontends, solid backends and data models that hold up as you grow.",
+    tools: ["React", "Next.js", "Node.js", "PostgreSQL"],
+  },
+  {
+    title: "APIs & SDKs",
+    body: "Well designed REST APIs with auth, versioning and docs, plus client SDKs that make your API easy to adopt.",
+    tools: ["REST APIs", "TypeScript", "Python", "OpenAPI"],
+  },
+];
+
+export const workSteps = [
+  { title: "Understand the problem first", body: "I learn your use case and the real pain point before any work starts." },
+  { title: "Agree on scope", body: "We agree on what gets built, and what doesn't, before any code is written." },
+  { title: "Build in the open", body: "You see progress as it happens, with regular demos and no surprises." },
+  { title: "Hand over with docs", body: "You get the code plus clear docs, so your team can run it without me." },
+  { title: "Respect the timeline", body: "Dates I commit to are dates I hit. If something changes, you hear it early." },
+  { title: "Reply in hours, not days", body: "Questions get answers the same day, so your project never stalls waiting on me." },
+  { title: "Problem solver at heart", body: "If something is new to me, I research it until I'm the expert. I'm comfortable with uncertainty, and the finished work speaks for itself." },
 ];
 
 export const skillGroups = [
@@ -93,12 +120,14 @@ export const skillGroups = [
 export const caseStudy = {
   name: "Level Up Words",
   url: "https://levelupwords.com/",
+  instagram: "https://www.instagram.com/levelup_words/",
   logo: "/logos/levelupwords.png",
   tagline: "An AI essay checker for IELTS Writing Task 2, built and run solo.",
   stats: [
     { value: "0.89", label: "correlation with examiner band scores" },
     { value: "39", label: "examiner scored essays used to calibrate it" },
     { value: "US$0.42", label: "per essay check, first check free" },
+    { value: "11k", label: "Instagram followers in 1 month, grown solo" },
   ],
   blocks: [
     {
@@ -112,6 +141,10 @@ export const caseStudy = {
     {
       title: "How it stays reliable",
       body: "I measured the model against examiner scored essays and corrected its bias, which cut the average error from 0.92 to 0.64 of a band. Essays are treated as data, never instructions, and a daily AI spend cap plus rate limits keep costs safe.",
+    },
+    {
+      title: "How it found users",
+      body: "I grew the Instagram account from 0 to 11k followers in one month, solo, by automating content creation so new posts ship every day without a team.",
     },
   ],
   tools: ["Claude API", "Cloudflare Workers", "D1", "Stripe", "Resend"],
@@ -130,6 +163,18 @@ export const stack = [
   { name: "Claude Code", icon: "claude" },
   { name: "Splunk", icon: "splunk" },
   { name: "Jira", icon: "jira" },
+  { name: "JavaScript", icon: "javascript" },
+  { name: "Vue", icon: "vuedotjs" },
+  { name: "Redux", icon: "redux" },
+  { name: "Redis", icon: "redis" },
+  { name: "AWS", icon: "aws" },
+  { name: "Cloudflare", icon: "cloudflare" },
+  { name: "Stripe", icon: "stripe" },
+  { name: "Resend", icon: "resend" },
+  { name: "Git", icon: "git" },
+  { name: "Linux", icon: "linux" },
+  { name: "Figma", icon: "figma" },
+  { name: "REST APIs", icon: "openapi" },
 ];
 
 const technologies: { name: string; slug?: string }[] = [
@@ -214,7 +259,7 @@ const experiences: {
     lead: true,
     points: [
       "Build the Python integrations that connect Armis to ServiceNow, Halo ITSM, Freshservice, CrowdStrike, Infoblox and more, syncing assets, alerts and records in production.",
-      "Turn customer requirements into custom field mappings, filters and workflow rules, and generate new adapters from templates with Claude Code.",
+      "Work directly with enterprise customers to turn their requirements into field mappings and workflow rules that fit how their teams actually work.",
     ],
   },
   {
@@ -231,7 +276,7 @@ const experiences: {
   {
     title: "Full Stack Web Developer",
     company_name: "GetQuorum",
-    logo: "/logos/getquorum.png",
+    logo: "/logos/getquorum.svg",
     date: "Sep 2021 to Aug 2022",
     url: "https://www.getquorum.com",
     points: [
