@@ -1,5 +1,6 @@
 import "./globals.css";
 import ThemeToggle from "./ThemeToggle";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
@@ -44,6 +45,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans text-ink antialiased">
         <ThemeToggle />
+        <Analytics />
         {children}
       </body>
     </html>

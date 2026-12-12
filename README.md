@@ -1,34 +1,62 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Finn Huynh: portfolio
 
-## Getting Started
+Personal site for Finn Huynh, AI automation and integration engineer. One page that shows what I build, how I work, where I've delivered, and a project form that emails me directly.
 
-First, run the development server:
+## Stack
+
+- Next.js 13 (app router), React 18, TypeScript
+- Tailwind CSS 3 with light and dark themes
+- Resend for the contact form email
+- Vercel hosting and Vercel Analytics
+
+## Run locally
+
+Needs Node 24 (see `.nvmrc`).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Create `.env.local` (git ignored) for the contact form:
 
-## Learn More
+```
+RESEND_API_KEY=your_resend_key
+CONTACT_TO_EMAIL=where_inquiries_go@example.com
+```
 
-To learn more about Next.js, take a look at the following resources:
+Without `RESEND_API_KEY` the form returns a friendly error with a mailto fallback. Add the same two variables in Vercel under Settings, Environment Variables, then redeploy.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Resend's test sender (`onboarding@resend.dev`) only delivers to the email on your Resend account. Verify a domain in Resend to send anywhere else.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Where things live
 
-## Deploy on Vercel
+| Path | What |
+|---|---|
+| `constants/index.ts` | All site content: profile, stats, services, work, brands, skills, stack, case study |
+| `app/page.tsx` | Page layout and sections |
+| `app/ProjectForm.tsx` | Multi step "Start a project" dialog |
+| `app/api/contact/route.ts` | Sends form submissions through Resend |
+| `app/IntegrationHub.tsx` | Animated platform integration diagram |
+| `app/icons.tsx` | Shared line icons |
+| `app/globals.css` | Theme tokens, motion and print styles |
+| `public/logos`, `public/icons` | Company logos and tool icons |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To change wording, edit `constants/index.ts`; the page updates from it.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Scripts
+
+| Command | What |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
+
+## Credits
+
+Tool icons from [Simple Icons](https://simpleicons.org) (CC0). Line icons follow [Lucide](https://lucide.dev) shapes (ISC). Company logos belong to their owners.
