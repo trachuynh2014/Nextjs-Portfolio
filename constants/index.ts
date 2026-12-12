@@ -177,27 +177,6 @@ export const stack = [
   { name: "REST APIs", icon: "openapi" },
 ];
 
-const technologies: { name: string; slug?: string }[] = [
-  { name: "Python", slug: "python" },
-  { name: "TypeScript", slug: "typescript" },
-  { name: "JavaScript", slug: "javascript" },
-  { name: "React", slug: "react" },
-  { name: "Redux Toolkit", slug: "redux" },
-  { name: "Vue", slug: "vuedotjs" },
-  { name: "Node.js", slug: "nodedotjs" },
-  { name: "PostgreSQL", slug: "postgresql" },
-  { name: "MongoDB", slug: "mongodb" },
-  { name: "Redis", slug: "redis" },
-  { name: "Docker", slug: "docker" },
-  { name: "Figma", slug: "figma" },
-  { name: "Git", slug: "git" },
-  { name: "GitHub", slug: "github" },
-  { name: "Linux", slug: "linux" },
-  { name: "REST APIs" },
-  { name: "SSH" },
-  { name: "SQL" },
-];
-
 const integrationPlatforms = [
   { name: "Armis Centrix", logo: "/logos/armis.png" },
   { name: "ServiceNow", logo: "/logos/servicenow.png" },
@@ -296,7 +275,6 @@ const experiences: {
 ];
 
 export {
-  technologies,
   experiences,
   integrationPlatforms,
   enterpriseBrands,
