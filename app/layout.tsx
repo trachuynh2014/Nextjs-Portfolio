@@ -36,10 +36,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Apply saved or system theme before paint, so there's no flash. */}
+        {/* Theme follows the visitor's clock (dark 7pm to 7am); a manual toggle lasts for the visit. Runs before paint, so no flash. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`,
+            __html: `try{var t=sessionStorage.getItem("theme"),h=new Date().getHours();if(t==="dark"||(!t&&(h>=19||h<7)))document.documentElement.classList.add("dark")}catch(e){}`,
           }}
         />
       </head>

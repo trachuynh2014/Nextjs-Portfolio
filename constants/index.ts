@@ -4,8 +4,9 @@ export const UPWORK_URL = "";
 export const profile = {
   name: "Finn Huynh",
   headline: "AI Automation & Integration Engineer · Problem solver at heart",
-  tagline: "I connect the systems your business already runs on, and put AI to work between them.",
-  bio: "Integration engineer at Armis, a ServiceNow company. I build the Python pipelines that sync assets, alerts and tickets between enterprise platforms for global brands, and I use LLM agents to ship them faster. Before integrations, I spent years as a full stack developer building web apps, APIs and databases.",
+  tagline:
+    "I connect the systems your business already runs on, and put AI to work between them.",
+  bio: "Technical Expert at ServiceNow, on the Armis integrations team. I build the Python pipelines that sync assets, alerts and tickets between enterprise platforms for global brands, and I use LLM agents to ship them faster. Before integrations, I spent years as a full stack developer building web apps, APIs and databases.",
   location: "Toronto, Canada",
   languages: [
     { name: "English", flag: "/flags/ca.svg" },
@@ -13,8 +14,16 @@ export const profile = {
   ],
   email: "finnhuynhtech@gmail.com",
   links: [
-    { label: "GitHub", href: "https://github.com/trachuynh2014", icon: "/icons/github.svg" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/finn-huynh/", icon: "/icons/linkedin.png" },
+    {
+      label: "GitHub",
+      href: "https://github.com/trachuynh2014",
+      icon: "/icons/github.svg",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/finn-huynh/",
+      icon: "/icons/linkedin.png",
+    },
   ],
 };
 
@@ -35,6 +44,33 @@ export const pains = [
   "You need a clean API for your product, or an SDK so other developers can adopt it.",
   "You need one person who can explain the plan to engineers and executives alike.",
 ];
+
+export const security = {
+  lead: "I work in cyber security. Security isn't a feature I add at the end. It's the default in everything I build.",
+  why: "In the AI era it matters more than ever. Agents read untrusted text, call real APIs and touch real data, so one weak spot can leak customer data or trigger actions nobody approved.",
+  practices: [
+    {
+      icon: "filter",
+      title: "Untrusted input stays data",
+      body: "Emails, documents and user text never become instructions to the model, which shuts down prompt injection.",
+    },
+    {
+      icon: "key",
+      title: "Least privilege",
+      body: "Every agent and integration gets only the access it needs, with keys kept server side.",
+    },
+    {
+      icon: "eyeoff",
+      title: "Private by design",
+      body: "Sensitive data is minimized, masked where possible and never sent to a tool that doesn't need it.",
+    },
+    {
+      icon: "checklist",
+      title: "Guardrails you can audit",
+      body: "Rate limits, spend caps, human approval for risky actions and a log of everything the AI did.",
+    },
+  ],
+} as const;
 
 export const services = [
   {
@@ -70,13 +106,34 @@ export const services = [
 ];
 
 export const workSteps = [
-  { title: "Understand the problem first", body: "I learn your use case and the real pain point before any work starts." },
-  { title: "Agree on scope", body: "We agree on what gets built, and what doesn't, before any code is written." },
-  { title: "Build in the open", body: "You see progress as it happens, with regular demos and no surprises." },
-  { title: "Hand over with docs", body: "You get the code plus clear docs, so your team can run it without me." },
-  { title: "Respect the timeline", body: "Dates I commit to are dates I hit. If something changes, you hear it early." },
-  { title: "Reply in hours, not days", body: "Questions get answers the same day, so your project never stalls waiting on me." },
-  { title: "Problem solver at heart", body: "If something is new to me, I research it until I'm the expert. I'm comfortable with uncertainty, and the finished work speaks for itself." },
+  {
+    title: "Understand the problem first",
+    body: "I learn your use case and the real pain point before any work starts.",
+  },
+  {
+    title: "Agree on scope",
+    body: "We agree on what gets built, and what doesn't, before any code is written.",
+  },
+  {
+    title: "Build in the open",
+    body: "You see progress as it happens, with regular demos and no surprises.",
+  },
+  {
+    title: "Hand over with docs",
+    body: "You get the code plus clear docs, so your team can run it without me.",
+  },
+  {
+    title: "Respect the timeline",
+    body: "Dates I commit to are dates I hit. If something changes, you hear it early.",
+  },
+  {
+    title: "Reply in hours, not days",
+    body: "Questions get answers the same day, so your project never stalls waiting on me.",
+  },
+  {
+    title: "Problem solver at heart",
+    body: "If something is new to me, I research it until I'm the expert. I'm comfortable with uncertainty, and the finished work speaks for itself.",
+  },
 ];
 
 export const skillGroups = [
@@ -274,8 +331,4 @@ const experiences: {
   },
 ];
 
-export {
-  experiences,
-  integrationPlatforms,
-  enterpriseBrands,
-};
+export { experiences, integrationPlatforms, enterpriseBrands };
