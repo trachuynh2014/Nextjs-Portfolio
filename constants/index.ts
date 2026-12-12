@@ -249,7 +249,7 @@ const enterpriseBrands = [
   { name: "Adient", logo: "/logos/adient.svg" },
   { name: "Alcon", logo: "/logos/alcon.svg" },
   { name: "Allegro", logo: "/logos/allegro.svg" },
-  { name: "Allied REIT", logo: "/logos/alliedreit.png" },
+  { name: "Allied REIT", logo: "/logos/alliedreit.svg" },
   { name: "ASFINAG", logo: "/logos/asfinag.svg" },
   { name: "AT&T", logo: "/logos/atandt.svg" },
   { name: "BMW", logo: "/logos/bmw.svg" },
