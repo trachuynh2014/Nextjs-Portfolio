@@ -89,7 +89,7 @@ const Profile = () => (
   <aside className="rise-children lg:sticky lg:top-10 lg:self-start">
     <Image
       src="/avatar.jpg"
-      alt="Finn Huynh"
+      alt="Trac (Finn) Huynh"
       width={256}
       height={256}
       priority

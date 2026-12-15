@@ -2,7 +2,7 @@
 export const UPWORK_URL = "";
 
 export const profile = {
-  name: "Finn Huynh",
+  name: "Trac (Finn) Huynh",
   headline: "AI Automation & Integration Engineer · Problem solver at heart",
   tagline:
     "I connect the systems your business already runs on, and put AI to work between them.",

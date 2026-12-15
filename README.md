@@ -1,6 +1,6 @@
-# Finn Huynh: portfolio
+# Trac (Finn) Huynh: portfolio
 
-Personal site for Finn Huynh, AI automation and integration engineer. One page that shows what I build, how I work, where I've delivered, and a project form that emails me directly.
+Personal site for Trac (Finn) Huynh, AI automation and integration engineer. One page that shows what I build, how I work, where I've delivered, and a project form that emails me directly.
 
 ## Stack
 

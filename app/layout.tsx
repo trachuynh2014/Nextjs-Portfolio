@@ -6,7 +6,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
-const title = "Finn Huynh";
+const title = "Trac (Finn) Huynh";
 const description =
   "AI automation, API integrations and technical consulting. Integration engineer at Armis, a ServiceNow company.";
 
@@ -18,7 +18,7 @@ export const metadata = {
     title,
     description,
     url: "https://finnh.vercel.app/",
-    siteName: "Finn Huynh",
+    siteName: "Trac (Finn) Huynh",
     type: "website",
   },
   twitter: { card: "summary_large_image", title, description },

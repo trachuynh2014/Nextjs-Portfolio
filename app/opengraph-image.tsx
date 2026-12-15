@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/server";
 
 export const runtime = "edge";
-export const alt = "Finn Huynh — AI Automation & Integration Engineer";
+export const alt = "Trac (Finn) Huynh — AI Automation & Integration Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,7 +44,7 @@ export default function OpengraphImage() {
           marginTop: 32,
         }}
       >
-        Finn Huynh — Toronto
+        Trac (Finn) Huynh — Toronto
       </div>
     </div>,
     { ...size },
